@@ -1,0 +1,26 @@
+nodes = ["mesh2quads"]
+
+[source]
+repo = "microsoft/SQuadGen"
+revision = "67f8b71358cc5817cd7e759bd0c7503168e89291"
+[source.files]
+"ckpts/sqdiffuse.safetensors" = "8627f59fd1feed724a0da11d4d04f23903d1d543569848b1b17267a8ce05b2e3"
+"ckpts/sqdiffuse.yaml" = "1f9bb48672089a28ddb932533fceaf2e80016ee73f65e71ed3387bd9c27adb21"
+"ckpts/sqvae_geomae.safetensors" = "794cf4cd61796104c6ea49ca83874540a353b1485350cbdc4df84996cac2eddc"
+"ckpts/sqvae_geomae.yaml" = "20a106f3e58f93e713085329eb17af6664549edcf3e209599097de89e8e194c7"
+
+[code]
+url = "https://github.com/microsoft/SQuadGen/archive"
+[code.files]
+"b00a83b6f2068b9e66cbf195978dbe9c084108ee.tar.gz" = "ec9ec3c4f34f14bd426341b31dda20984128914fe9273f0d96aec6159cdc7f2d"
+
+[[also]]
+name = "quadtools"
+url = "https://github.com/xueyuhanlang/QuadTools4SquadGen/archive"
+[also.files]
+"79690defa830dbfe97f01a05945761ed057322aa.tar.gz" = "8a35e0c769f122e11cfce86e50c1d2a6113d849d5560661182b5cc0b8a34126e"
+
+[license]
+class = "open"
+spdx = "MIT"
+url = "https://github.com/microsoft/SQuadGen/blob/main/LICENSE"

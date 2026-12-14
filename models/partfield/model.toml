@@ -1,0 +1,17 @@
+nodes = ["mesh2parts"]
+
+[source]
+repo = "mikaelaangel/partfield-ckpt"
+revision = "90b9b1e08b6a12fdcb6ee26b4854a26235e1765f"
+[source.files]
+"model_objaverse.ckpt" = "463efc8a3afd3913142aa025e0125c00f16ef452b8de6a132ebe32bbe7877ee4"
+
+[code]
+url = "https://github.com/nv-tlabs/PartField/archive"
+[code.files]
+"373025dbd283bb44cc4a6dc78c99994dbc91de32.tar.gz" = "3a256f96df5172ed181077c83497a40e207890a5a957a94221ad455d7c047de2"
+
+[license]
+class = "research-only"
+spdx = "NVIDIA License (non-commercial)"
+url = "https://github.com/nv-tlabs/PartField/blob/main/LICENSE"
