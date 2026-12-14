@@ -1,0 +1,30 @@
+[project]
+name = "meshml"
+version = "0"
+description = "Shared tooling for MeshEditorML: manifests, the weights store, installing exported functions"
+requires-python = ">=3.14"
+dependencies = ["huggingface_hub>=1.1"]
+
+[project.scripts]
+meshml = "meshml.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.9"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+# Model programs extend the import path before they import `common`.
+ignore = ["E402"]
+
+[tool.uv]
+environments = ["sys_platform == 'darwin' and platform_machine == 'arm64'"]
