@@ -1,0 +1,39 @@
+nodes = ["text2motion"]
+
+[source]
+repo = "LocalAI-io/Kimodo-SOMA-RP-v1.1-GGML"
+revision = "65f8b8ab34ee7524161cc87b20ae4cb4f5d3a12d"
+[source.files]
+"models/kimodo-soma-rp-v1.1-f32.gguf" = "3bf1229f4c1eff1d28f5196a854113da2df9a11a5e21c60694630903bf948ee4"
+"NOTICE" = "778107843e1cb26e19aeaabb54977a6c7e6553b099a4b6b7c4c5cfed96c21eb4"
+
+[code]
+url = "https://github.com/localai-org/kimodo.cpp/archive"
+[code.files]
+"75ed52d2d3ec767a9bac79d11060b65d99f61a89.tar.gz" = "44cf430fdaffdf6d2719f6d57b51ea663978c80ba02a61bd1644a7d527521f3e"
+
+[[also]]
+name = "text"
+repo = "LocalAI-io/Llama-3-Kimodo-GGML"
+revision = "f583f3ee2b093f6d9ec524463b4152622abf11a6"
+[also.files]
+"Llama-3-Kimodo-Q4_K_M.gguf" = "c06f2cb6a7615e949bcbb5b582ad35a191338b68b5a51abe17d259ebe574c005"
+"tokenizer.gguf" = "81614aca62a98846c02b72cc2e5378e5bdce8b4d507b88f96eb1faa90dae607e"
+"LICENSE-META-LLAMA-3.txt" = "475211637354ce4c14b9c3dacccbefbaba735fe1b0db97d6c4fd11cd1356819f"
+"NOTICE" = "97b5a240c05ff37063fcd1701ab047b2ef51dca2447b215d10735af3bfc97eff"
+
+# ggml at the commit the port is written against
+[[also]]
+name = "ggml"
+url = "https://github.com/ggml-org/ggml/archive"
+[also.files]
+"8c63e70982c95ceb862e3a1073a2c1beef75d60a.tar.gz" = "3d3db08fae0cb9b7b4f165ed2694c20a51ab5c4931a6dfe4367ce17d9492feef"
+
+# NVIDIA's Open Model License allows commercial use.
+[license]
+class = "gated"
+spdx = "LicenseRef-NVIDIA-Open-Model"
+url = "https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/"
+depends = [
+    { name = "Llama 3 8B (text encoder)", class = "gated", spdx = "Llama 3 Community License", url = "https://www.llama.com/llama3/license/" },
+]
