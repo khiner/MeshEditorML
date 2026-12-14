@@ -1,0 +1,19 @@
+nodes = ["image2normal", "image2points"]
+
+# The checkpoint's depth refiner is not used.
+[source]
+repo = "Ruicheng/moge-3-vitl"
+revision = "184008f877d7ad1ad4c2cd2182a9bd1f63d0e5be"
+[source.files]
+"model.pt" = "9b41b7b9f65ad80aab7ad686f5e9cc0d1fd33f1964022618dfbcd52fc1fb7925"
+
+# Upstream code for the reference, with the check's example picture
+[code]
+url = "https://github.com/microsoft/MoGe/archive"
+[code.files]
+"74fbce054ebed49800de42d0ad0e83495065719a.tar.gz" = "cc6f3525cec7694b97d6d9af7d8854f546cda082f3abc944be17dfb6ad892309"
+
+[license]
+class = "open"
+spdx = "MIT"
+url = "https://github.com/microsoft/MoGe/blob/main/LICENSE"

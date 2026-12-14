@@ -1,0 +1,18 @@
+nodes = ["image2depth", "image2scene"]
+
+[source]
+repo = "depth-anything/DA3-BASE"
+revision = "f4a6c9b3c95e41c82048423d3493a81ec3fa810e"
+[source.files]
+"model.safetensors" = "e01067dc1659613083d9145a9a2547ccdbe6ccbbf83c4fe7b3e8a4e2bdae78b5"
+
+# Upstream source, run by the export's check
+[code]
+url = "https://github.com/ByteDance-Seed/Depth-Anything-3/archive"
+[code.files]
+"3d835ec1a5802d64a8b8b15f817a1ab54809bfe4.tar.gz" = "98aa2dd53ab44b96cef5190ae4841c6ae51797d099b784e08e12a1a55bd3a69b"
+
+[license]
+class = "open"
+spdx = "Apache-2.0"
+url = "https://huggingface.co/depth-anything/DA3-BASE"

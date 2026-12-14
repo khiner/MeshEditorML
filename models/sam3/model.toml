@@ -1,0 +1,18 @@
+nodes = ["image2mask"]
+
+[source]
+repo = "mlx-community/sam3-bf16"
+revision = "dfe573c3171dbcfda8399c650d9135afa7e94592"
+[source.files]
+"config.json" = "6cee26705ae0aadce09406d375053603279d9b0d25c3de0c0cfe943a371bdd18"
+"model.safetensors" = "09badb342d2fa10e617a78116dfe8e39d3f35ede1a8881e49f3be4609a384e14"
+"processor_config.json" = "144b1a03113d75a63386f5ad225328b9e51fb18d0473d63cc1df4e0db21947bd"
+"special_tokens_map.json" = "2cdb3b8331a60c92fc1e55a13e9fd61fd2293c5a51275fdcccd62b780052530e"
+"tokenizer.json" = "6d9109cc838977f3ca94a379eec36aecc7c807e1785cd729660ca2fc0171fb35"
+"tokenizer_config.json" = "11133f538f99dba2e6543a890c3848b36edde0e1d7ab924c9b9ca0ebf629b8d0"
+"vocab.json" = "5047b556ce86ccaf6aa22b3ffccfc52d391ea4accdab9c2f2407da5b742d4363"
+
+[license]
+class = "gated"
+spdx = "SAM License"
+url = "https://huggingface.co/facebook/sam3/blob/main/LICENSE"

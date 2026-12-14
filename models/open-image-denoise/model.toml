@@ -1,0 +1,11 @@
+nodes = ["image-denoise"]
+
+[source]
+url = "https://github.com/RenderKit/oidn/releases/download/v2.5.1"
+[source.files]
+"oidn-2.5.1.arm64.macos.tar.gz" = "98e0aca8e7ab69e9f4f0191582a500fd8b0d9085d68662f18ab6469e934a6efd"
+
+[license]
+class = "open"
+spdx = "Apache-2.0"
+url = "https://github.com/RenderKit/oidn/blob/master/LICENSE.txt"
