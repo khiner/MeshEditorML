@@ -1,0 +1,26 @@
+nodes = ["text2audio"]
+
+[source]
+repo = "stabilityai/stable-audio-3-optimized"
+revision = "30cb2644da54bfa63275d1bc7f1fa67fc718680f"
+[source.files]
+"LICENSE.md" = "d6f6b1a4dce5c852bd6d7d9482d002baf0ccdb71e662250b73be9eec8764ee8d"
+"LICENSE_GEMMA.md" = "e77acc0d3163bb7534675045c584b4d04b387b529239fc4b3647da0a01ba4745"
+"MLX/dit_sm-sfx_f16.npz" = "7e702d2640699a57fe436ca975fda16832040ba568c1e092c2ae826987558118"
+"MLX/same_s_decoder_f32.npz" = "909928a8e6937c1ebe6ac4b729f0462bd3773704a11ea18278e42671dc69bfe4"
+"MLX/t5gemma_f16.npz" = "8deb20489f36d9aec539f26c9c67321f99bc5fe300d470435ed6e76be4f16bbd"
+"NOTICE" = "66f856d7da72797f528fca46b7c80634ab481f917bfe020960e123d84b19f75f"
+"tokenizer.model" = "61a7b147390c64585d6c3543dd6fc636906c9af3865a5548f27f31aee1d4c8e2"
+
+[code]
+url = "https://github.com/Stability-AI/stable-audio-3/archive"
+[code.files]
+"4007b6f2987bcb760626c2b4ae3e3541753984e9.tar.gz" = "db5770798bf673f9421e22df5627b951b9c7cdb15815c38e27b433633b6f5723"
+
+[license]
+class = "gated"
+spdx = "LicenseRef-Stability-AI-Community"
+url = "https://huggingface.co/stabilityai/stable-audio-3-optimized/blob/main/LICENSE.md"
+depends = [
+    { name = "T5Gemma (text encoder)", class = "gated", spdx = "Gemma Terms of Use", url = "https://ai.google.dev/gemma/terms" },
+]

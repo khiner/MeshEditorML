@@ -1,0 +1,13 @@
+nodes = ["audio-separate"]
+
+[source]
+repo = "ssmall256/demucs-mlx"
+revision = "35ecb1a906ec420b1a28069db575ad070d35860e"
+[source.files]
+"htdemucs.safetensors" = "339d267a7a6983a11eedbdc00413c602a65e9b9103f695fb5c2b2a481cd9d297"
+"htdemucs_config.json" = "23657b19db14771aecf366ceedbf846c1386836c10043c97f4569acf05526b78"
+
+[license]
+class = "open"
+spdx = "MIT"
+url = "https://github.com/adefossez/demucs/blob/main/LICENSE"

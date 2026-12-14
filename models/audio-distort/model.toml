@@ -1,0 +1,30 @@
+nodes = ["audio-distort"]
+
+# Weights from `train.py`, stored only in the store.
+[source]
+[source.files]
+"model.safetensors" = "9b93bf7e802ba3c163aa86d9b441c8f82059b514e630ccf0297ed5f2fcef7e3b"
+
+[license]
+class = "open"
+spdx = "GPL-3.0-only"
+
+[[data]]
+name = "egfxset"
+license = { class = "open", spdx = "CC-BY-4.0", url = "https://zenodo.org/record/7044411" }
+repo = "taohu/egfxset"
+revision = "6b50483af117fb0f6066e9a844beb0705123674c"
+[data.files]
+"data/train-00000-of-00013.parquet" = "698a2949d9ad0f31edd9b14764155ebc140745a9c61acb86e3d9a597df62e7ae"
+"data/train-00001-of-00013.parquet" = "6c3ccff08b0c04f39ee2cee9fed9c1a2de6df011b0b753b6d8f5c83d31089d19"
+"data/train-00002-of-00013.parquet" = "2267ca8902144d852687ebb5d058fb8eca98af1634202a4004735ba6bcd66105"
+"data/train-00003-of-00013.parquet" = "4ff78b44666ea0b7bd5dc52f1bca36448d29b88645e0f6363b14c67ac3296650"
+"data/train-00004-of-00013.parquet" = "c4603ac554a82043b5daca16c072c4c60beadc3b9e4db5d702f94b4b2aac3f88"
+"data/train-00005-of-00013.parquet" = "8cbf4837e16ae15296f0b0136e1a699d106566a43cfc4fb0322101ac17029366"
+"data/train-00006-of-00013.parquet" = "41c06e1ea1c38ec77bb7b8a71c8a99cfbc73f26b7ea7407c1c750656133e63fb"
+"data/train-00007-of-00013.parquet" = "4b93c232f9a0ffab3aced5d82314c88aec379e07c665954ace55591dbcc6b669"
+"data/train-00008-of-00013.parquet" = "280afe6202d76085f00d3f6c77181c526dcadcdd7c35d220c68b349d4d0af9c4"
+"data/train-00009-of-00013.parquet" = "b015ae8feb243a53c41ab3968f3e3329945b57b05e2c411053fb9ec5b22d9881"
+"data/train-00010-of-00013.parquet" = "7b17a43164feec53269562e9df8f4773e2355b92e64d0dd54d51991af8587433"
+"data/train-00011-of-00013.parquet" = "08156e52ead0630fdfd53a4c96e7b3ae0c7ba154e359513d7ae989760aad8d73"
+"data/train-00012-of-00013.parquet" = "e15dd711dcd97bd1c5ec1613566f6f40a0e2115b45495ee053a13b1d3fb472ee"
