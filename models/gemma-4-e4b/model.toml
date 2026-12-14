@@ -1,0 +1,13 @@
+nodes = ["text2text", "image2text"]
+
+[source]
+repo = "ggml-org/gemma-4-E4B-it-GGUF"
+revision = "8903cb408c7df39cde2ed15fac397e6d7be92951"
+[source.files]
+"gemma-4-E4B-it-Q8_0.gguf" = "49008e7cc7edadf154c8748904a89ee86eb6905d220aac568f6b7b92ca6aa0c6"
+"mmproj-gemma-4-E4B-it-BF16.gguf" = "fc1c6a1b566041bf41268b388bf59f0431ab86b3f4a7e34e996c0b4772509e37"
+
+[license]
+class = "open"
+spdx = "Apache-2.0"
+url = "https://huggingface.co/google/gemma-4-E4B-it"
