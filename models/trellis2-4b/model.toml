@@ -31,11 +31,11 @@ revision = "25e0d31ffbebe4b5a97464dd851910efc3002d96"
 "ckpts/ss_dec_conv3d_16l8_fp16.json" = "646781293f1cda74720de85d1cef50a957fb4aebd9a4bd014e454e32f2330ac5"
 "ckpts/ss_dec_conv3d_16l8_fp16.safetensors" = "1c76d4a40519aa2d711cc263a8404105231ac26db31d946bed48b84fee79009a"
 
-# Meta's DINOv3 ViT-L/16, the image encoder
+# Meta's DINOv3 ViT-L/16, the image encoder, from a copy of Meta's files that is not gated
 [[also]]
 name = "dinov3-vitl16"
-repo = "facebook/dinov3-vitl16-pretrain-lvd1689m"
-revision = "ea8dc2863c51be0a264bab82070e3e8836b02d51"
+repo = "camenduru/dinov3-vitl16-pretrain-lvd1689m"
+revision = "3c276edd87d6f6e569ff0c4400e086807d0f3881"
 [also.files]
 "config.json" = "135ecd23e34a70b6fbed8b083fdecb319b7e3a54e3d849258bbe4ddcf1783bb5"
 "model.safetensors" = "dcb2e45127cccbf1601e5f42fef165eea275c8e5213197e8dcf3f48822718179"
@@ -46,6 +46,6 @@ class = "open"
 spdx = "MIT"
 url = "https://huggingface.co/microsoft/TRELLIS.2-4B"
 depends = [
-    { name = "DINOv3 ViT-L/16", class = "gated", spdx = "DINOv3 License", url = "https://huggingface.co/facebook/dinov3-vitl16-pretrain-lvd1689m/blob/main/LICENSE.md" },
+    { name = "DINOv3 ViT-L/16", class = "gated", spdx = "DINOv3 License", url = "https://huggingface.co/camenduru/dinov3-vitl16-pretrain-lvd1689m/blob/3c276edd87d6f6e569ff0c4400e086807d0f3881/LICENSE.md" },
     { name = "trellis2mlx", class = "open", spdx = "MIT", url = "https://github.com/lyonsno/trellis2mlx/blob/main/LICENSE" },
 ]
