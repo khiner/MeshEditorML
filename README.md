@@ -59,6 +59,7 @@ MeshEditor looks up each node's files by the node's name and runs them in its ow
 | `NODE.mlmodelc` | A compiled model for BNNS Graph |
 | `NODE.gguf`, `NODE.prompt` | A language model, run through llama.cpp's library, and its prompt template |
 | `speech2text.ggml` | The speech recognizer, run through whisper.cpp's library |
+| `speech2face.NAME.face` | One performer's matrices and settings, which turn the face network's output into shape weights |
 | A folder | A library the app loads, with its weights: Open Image Denoise, and the C++ ports of the rigging and motion models |
 | `image2mesh.trellis/` | The object model, as twenty such function folders that the app calls in sequence |
 
