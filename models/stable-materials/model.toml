@@ -1,0 +1,33 @@
+nodes = ["image2material", "text2material"]
+
+[source]
+repo = "gvecchio/StableMaterials"
+revision = "4d452731535bd5c74261d6645623a573326f6f36"
+[source.files]
+"model_index.json" = "af03e696dad89cd12c9dc8d6b20ee82ca5b7e3aec4c75cef1ab33270f8f59047"
+"pipeline.py" = "0e0a5cd721d4abadd2ceb2e46fc3ee876b93e720fb63caf8bb74784ede5a55be"
+"processor/merges.txt" = "9fd691f7c8039210e0fced15865466c65820d09b63988b0174bfe25de299051a"
+"processor/preprocessor_config.json" = "86ae36fc00aa801c5fe65f1aa5fd4f9cd1aba6f4ad28d841a339911f9ed4fc43"
+"processor/special_tokens_map.json" = "21abc4f322cffab753eee2a06eb5456acf0f25e34ac71f83e0b98f57c41b4d44"
+"processor/tokenizer.json" = "d2c22662278b8c26ed9ffb46428534fdda1a9f60de2fbec87b2c4377e775d1ac"
+"processor/tokenizer_config.json" = "aee9cd218ce59e687714de87bc68a37e272cefe69b3f6f452e0ce4f1337eae20"
+"processor/vocab.json" = "5047b556ce86ccaf6aa22b3ffccfc52d391ea4accdab9c2f2407da5b742d4363"
+"scheduler/scheduler_config.json" = "561ddacec92f3396452fadef7ff45c8936385f2f741e7a67f82f8e5ac956fef7"
+"text_encoder/config.json" = "3acbde0fd99d089550a9ccefa59147ea83a7a82071100ae6f613cc22c50f25de"
+"text_encoder/model.safetensors" = "dae0eabbb1fd83756ed9dd893c17ff2f6825c98555a1e1b96154e2df0739b9e2"
+"tokenizer/merges.txt" = "9fd691f7c8039210e0fced15865466c65820d09b63988b0174bfe25de299051a"
+"tokenizer/special_tokens_map.json" = "21abc4f322cffab753eee2a06eb5456acf0f25e34ac71f83e0b98f57c41b4d44"
+"tokenizer/tokenizer.json" = "d2c22662278b8c26ed9ffb46428534fdda1a9f60de2fbec87b2c4377e775d1ac"
+"tokenizer/tokenizer_config.json" = "3943ab5494975cb6df729ed2bf0470d186bc7230d9951d9fd38d40fd1c28394a"
+"tokenizer/vocab.json" = "5047b556ce86ccaf6aa22b3ffccfc52d391ea4accdab9c2f2407da5b742d4363"
+"unet_lcm/config.json" = "8391770daa0648698debc9455f294da4d13afee5ebad5432482e31e7819cbf23"
+"unet_lcm/diffusion_pytorch_model.safetensors" = "f3a47c261bf9f19f7022fde0b45e1f5705409ed7d51a3e5baecc1fa8da7baa1a"
+"vae/config.json" = "8de862f0f2d06cb22fe129d055630a9a2aec3fcf630c65578b979cd0a8e3d8f7"
+"vae/diffusion_pytorch_model.safetensors" = "dac9dfa16153ea53d01aaa1fe2a031e509e108bc5bad95379e4fa5b3524af623"
+"vision_encoder/config.json" = "971d05a7b87d3e37c5ad6761d96fd1b195ba16a76cd0a0d4f29f0a72ee18a3dc"
+"vision_encoder/model.safetensors" = "77b33d2a3a643650857672e880ccf73adbaf114fbbadec36d142ee9d48af7e20"
+
+[license]
+class = "gated"
+spdx = "OpenRAIL"
+url = "https://huggingface.co/gvecchio/StableMaterials/blob/4d452731535bd5c74261d6645623a573326f6f36/README.md"

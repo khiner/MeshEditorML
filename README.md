@@ -52,8 +52,9 @@ MeshEditor looks up each node's files by the node's name and runs them in its ow
 
 | File | Contents |
 |-|-|
-| `NODE.mlx/` | An exported MLX function: `weights.safetensors`, which the app maps, and one `.mlxfn` file per traced set of input shapes, named by those shapes, or by the inputs' ranks if it serves any shape. For `text2image`, `image-edit`, `text2music` and `text2audio` it is the whole pipeline |
+| `NODE.mlx/` | An exported MLX function: `weights.safetensors`, which the app maps, and one `.mlxfn` file per traced set of input shapes, named by those shapes, or by the inputs' ranks if it serves any shape. For `text2image`, `image-edit`, `text2material`, `image2material`, `text2music` and `text2audio` it is the whole pipeline |
 | `NODE.vocab.gguf`, `NODE.prompt` | The tokenizer vocabulary and the prompt template of such a pipeline |
+| `NODE.vocab` | The vocabulary of a CLIP text encoder, for `image2mask` and `text2material` |
 | `NODE.mlmodelc` | A compiled model for BNNS Graph |
 | `NODE.gguf`, `NODE.prompt` | A language model, run through llama.cpp's library, and its prompt template |
 | `speech2text.ggml` | The speech recognizer, run through whisper.cpp's library |
@@ -61,6 +62,7 @@ MeshEditor looks up each node's files by the node's name and runs them in its ow
 | `image2mesh.trellis/` | The object model, as twenty such function folders that the app calls in sequence |
 
 A node can run from another node's file and have none of its own: `image2points` runs from `image2normal.mlx`.
+Two nodes can also link to one folder: `text2material.mlx` and `image2material.mlx` hold one set of weights and a trace for each kind of prompt.
 
 ### Building MeshEditor with the model nodes
 

@@ -6,8 +6,7 @@
 
 * `image2mask.mlx`: display-encoded image (1008, 1008, 3) from 0 to 1, 32 tokens and their attention mask -> mask
   (288, 288), the maximum over the detections that score over 0.5.
-* `image2mask.vocab`: the tokenizer, one token per line in id order. The app merges the pair whose joined text is the
-  token of the lowest id, which is the tokenizer's merge order.
+* `image2mask.vocab`: the tokenizer, one token per line in id order.
 
 The check compares the mask with the port's at 32 bits on a drawing, within 0.05.
 """
@@ -25,6 +24,7 @@ from mlx_vlm.models.sam3.processing_sam3 import Sam3Processor
 
 HERE = Path(__file__).parent
 sys.path.insert(0, str(HERE.parents[1] / "common"))
+from standalone import clip
 from standalone.checks import drawing, require, run_export
 from standalone.exported import imported, tracing
 
@@ -64,13 +64,7 @@ def export() -> None:
     # The port's `mx.eval` calls, which free memory, are not allowed in a trace.
     with mock.patch.object(mx, "eval"), tracing(FUNCTION, mask_function(model, mx.bfloat16), model) as trace:
         trace(mx.zeros((SIDE, SIDE, 3)), *[mx.zeros((TOKENS,), mx.int32)] * 2)
-    tokenizer = json.loads((WEIGHTS / "tokenizer.json").read_text())["model"]
-    vocab = tokenizer["vocab"]
-    merged = [vocab["".join(pair.split(" ") if isinstance(pair, str) else pair)] for pair in tokenizer["merges"]]
-    whole = [token for token in set(vocab) - {"<|startoftext|>", "<|endoftext|>"} if vocab[token] not in set(merged)]
-    if merged != sorted(merged) or any(len(token.removesuffix("</w>")) != 1 for token in whole):
-        sys.exit("the tokenizer's merges are not its tokens in id order, which the app's tokenizer assumes")
-    (ARTIFACTS / "image2mask.vocab").write_text("\n".join([*sorted(vocab, key=vocab.get), ""]))
+    clip.write_vocabulary(WEIGHTS / "tokenizer.json", ARTIFACTS / "image2mask.vocab")
 
 
 def check() -> None:
