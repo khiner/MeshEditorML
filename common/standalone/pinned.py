@@ -59,6 +59,51 @@ public:
 """
 
 
+# ggml compiles its Metal kernels from their source at the first use in a process, which takes 6 s whenever Metal's
+# shader cache does not hold the result. The build compiles them as well, with Xcode's Metal compiler, for a GPU with
+# ggml's two optional features, as this machine's has. Another GPU compiles the source.
+METAL, KERNELS = "ggml/src/ggml-metal", "${METALLIB_SOURCE_EMBED}"
+BUILT_KERNELS = {
+    f"{METAL}/CMakeLists.txt": (
+        (
+            '        COMMAND echo "_ggml_metallib_end:"                      >> "${METALLIB_EMBED_ASM}"\n',
+            f"""\
+        COMMAND echo "_ggml_metallib_end:"                      >> "${{METALLIB_EMBED_ASM}}"
+        COMMAND xcrun -sdk macosx metal -DGGML_METAL_HAS_BF16=1 -DGGML_METAL_HAS_TENSOR=1 -DGGML_METAL_EMBED_LIBRARY=1
+                -w -c "{KERNELS}" -o "{KERNELS}.air"
+        COMMAND xcrun -sdk macosx metallib "{KERNELS}.air" -o "{KERNELS}lib"
+        COMMAND echo ".globl _ggml_metallib_built_start"        >> "${{METALLIB_EMBED_ASM}}"
+        COMMAND echo "_ggml_metallib_built_start:"              >> "${{METALLIB_EMBED_ASM}}"
+        COMMAND echo .incbin "\\"{KERNELS}lib\\""                >> "${{METALLIB_EMBED_ASM}}"
+        COMMAND echo ".globl _ggml_metallib_built_end"          >> "${{METALLIB_EMBED_ASM}}"
+        COMMAND echo "_ggml_metallib_built_end:"                >> "${{METALLIB_EMBED_ASM}}"
+""",
+        ),
+    ),
+    f"{METAL}/ggml-metal-device.m": (
+        (
+            "(ggml_metallib_end-ggml_metallib_start) encoding:NSUTF8StringEncoding];\n",
+            """\
+(ggml_metallib_end-ggml_metallib_start) encoding:NSUTF8StringEncoding];
+
+        extern const char ggml_metallib_built_start[];
+        extern const char ggml_metallib_built_end[];
+        if (ggml_metal_device_get_props(dev)->has_bfloat && ggml_metal_device_get_props(dev)->has_tensor) {
+            dispatch_data_t built = dispatch_data_create(ggml_metallib_built_start,
+                (size_t)(ggml_metallib_built_end-ggml_metallib_built_start), nil, DISPATCH_DATA_DESTRUCTOR_DEFAULT);
+            library = [device newLibraryWithData:built error:&error];
+#if !__has_feature(objc_arc)
+            dispatch_release(built);
+#endif
+            if (error) library = nil;
+            error = nil;
+        }
+""",
+        ),
+    ),
+}
+
+
 def unpacked(model: Path, name: str, archives: str = "code") -> Path:
     """GitHub's `COMMIT.tar.gz` in the model's folder `archives`, unpacked as `artifacts/NAME-COMMIT`."""
     (archive,) = (model / archives).glob("*.tar.gz")
@@ -113,6 +158,7 @@ def port(
     unpacked(model, name).rename(source)
     unpacked(model, "ggml", "weights/ggml").rename(source / "ggml")
     (source / "src" / "mapped_gguf.hpp").write_text(MAPPED_GGUF)
+    edit(source, BUILT_KERNELS)
     edit(source, edits)
     target = folder.suffix[1:]
     built = build(source, target, {"GGML_OPENMP": "OFF"} | options)

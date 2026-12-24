@@ -1,7 +1,8 @@
 """Regenerate `artifacts/mesh2rig.skintokens`: `libskintokens.dylib`, LocalAI's C++ port, and three weight files.
 
-Needs `brew install cmake ninja nlohmann-json` and Apple's compiler: Homebrew's LLVM does not build ggml against this
-system's headers. ggml is linked statically, so it cannot conflict with the ggml the app already loads.
+Needs `brew install cmake ninja nlohmann-json`, Xcode's Metal compiler, and Apple's compiler: Homebrew's LLVM does not
+build ggml against this system's headers. ggml is linked statically, so it cannot conflict with the ggml the app already
+loads.
 The edits to the port shorten a run.
 """
 

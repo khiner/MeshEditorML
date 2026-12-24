@@ -3,7 +3,7 @@
 The folder has `libkimodo.dylib`, the motion model's weights, the text encoder's weights and tokenizer, and the
 skeleton. The first edits run the port on Metal and link ggml statically, so it cannot conflict with the ggml the app
 loads. The others shorten a run.
-The build needs CMake and Ninja (`brew install cmake ninja`), and Apple's compiler.
+The build needs CMake and Ninja (`brew install cmake ninja`), Apple's compiler, and Xcode's Metal compiler.
 """
 
 import subprocess
@@ -38,8 +38,47 @@ EDITS = {
         ("add_library(kimodo src/capi.cpp", "add_library(kimodo SHARED src/capi.cpp"),
     ),
     "src/denoiser.cpp": (
+        # ggml's Metal product steps through the input width in sequence, whatever the count of tokens, so a product
+        # of few tokens leaves most of the GPU idle. Multiply parts of the width at once, as a batch, and add them: up
+        # to 8 parts, of 128 or more, in at most 1,024 thread groups.
+        (
+            "thread_local std::vector<std::pair<ggml_tensor *, std::span<const float>>> inputs;\n",
+            """\
+thread_local std::vector<std::pair<ggml_tensor *, std::span<const float>>> inputs;
+thread_local bool on_gpu = false;
+""",
+        ),
+        (
+            "    const int seq = prefix_tokens + static_cast<int>(frames);\n",
+            """\
+    on_gpu = ggml_backend_dev_type(ggml_backend_get_device(w.backend())) == GGML_BACKEND_DEVICE_TYPE_GPU;
+    const int seq = prefix_tokens + static_cast<int>(frames);
+""",
+        ),
+        (
+            "    auto *y=ggml_mul_mat(ctx,w,x);\n",
+            """\
+    const int64_t groups = ((x->ne[1] + 31) / 32) * ((w->ne[1] + 63) / 64) * x->ne[2];
+    int64_t parts = 1;
+    // ggml computes a product of eight tokens or fewer with another kernel.
+    while (on_gpu && x->ne[1] > 8 && parts < 8 && w->ne[0] % (256 * parts) == 0 && groups * parts * 2 <= 1024)
+        parts *= 2;
+    const int64_t part = w->ne[0] / parts;
+    auto *y = ggml_mul_mat(ctx,
+        ggml_view_4d(ctx, w, part, w->ne[1], 1, parts, w->nb[1], w->nb[2], size_t(part) * w->nb[0], 0),
+        ggml_view_4d(ctx, x, part, x->ne[1], x->ne[2], parts, x->nb[1], x->nb[2], size_t(part) * x->nb[0], 0));
+""",
+        ),
+        (
+            "    return ggml_add(ctx,y,ggml_repeat(ctx,bias,y));\n",
+            """\
+    auto *sum = ggml_view_3d(ctx, y, y->ne[0], y->ne[1], y->ne[2], y->nb[1], y->nb[2], 0);
+    for (size_t i = 1; i < size_t(parts); ++i)
+        sum = ggml_add(ctx, sum, ggml_view_3d(ctx, y, y->ne[0], y->ne[1], y->ne[2], y->nb[1], y->nb[2], i * y->nb[3]));
+    return ggml_add(ctx, sum, bias);
+""",
+        ),
         # Broadcast biases and scales, and drop two copies from the attention, so a layer is fewer stages on the GPU.
-        ("ggml_repeat(ctx,bias,y)", "bias"),
         ("ggml_repeat(ctx,scale,n)", "scale"),
         ("ggml_repeat(ctx,bias,n)", "bias"),
         ("ggml_cont(ctx, ggml_permute(ctx, value, 0, 2, 1, 3))", "ggml_permute(ctx, value, 0, 2, 1, 3)"),
