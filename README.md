@@ -56,7 +56,8 @@ MeshEditor looks up each node's files by the node's name and runs them in its ow
 | `NODE.vocab.gguf`, `NODE.prompt` | The tokenizer vocabulary and the prompt template of such a pipeline |
 | `NODE.vocab` | A tokenizer's vocabulary, one entry per line: CLIP's for `image2mask` and `text2material`, SentencePiece's for `text2musicstream`, and phonemes for `text2speech` |
 | `text2musicstream.charsmap` | SentencePiece's table of character replacements, which the app applies to a prompt before it splits the prompt into tokens |
-| `NODE.mlmodelc` | A compiled model for BNNS Graph |
+| `NODE.mlmodelc` | A compiled model for BNNS Graph. `audio-transfer` has one per timbre: `audio-transfer.TIMBRE.mlmodelc` |
+| `audio-transfer.TIMBRE.state` | The state of a timbre's network after silence, which the app starts the network from |
 | `NODE.gguf`, `NODE.prompt` | A language model, run through llama.cpp's library, and its prompt template |
 | `speech2text.ggml` | The speech recognizer, run through whisper.cpp's library |
 | `speech2face.NAME.face` | One performer's matrices and settings, which turn the face network's output into shape weights |

@@ -1,0 +1,44 @@
+nodes = ["audio-transfer"]
+
+[source]
+repo = "Intelligent-Instruments-Lab/rave-models"
+revision = "c25a03d625840c40cd3a48779ed72f2a1947d7b4"
+[source.files]
+"birds_dawnchorus_b2048_r48000_z8.ts" = "ef15ee146c8046f2264ac7f6e9da91e1453347099c8cbb593336d30da440206b"
+"birds_motherbird_b2048_r48000_z16.ts" = "cdee5b834f050e44462749e7f38d07b5e25cadbcb364b4eb62287f6f37400a79"
+"birds_pluma_b2048_r48000_z12.ts" = "a12ad61a2b0b5ee2329a72993bd94386a571600b37dd23feaa0a404940468d68"
+"checkpoints/organ_archive_b512_r48000/version_1/checkpoints/last.ckpt" = "218518cb0f7c2670a9cd3973c3e2972632893f599deacc851998b372a8f8a22e"
+"crozzoli_bigensemblesmusic_18d.ts" = "4a64cbb8698a90cdabb564f3a5c65f90b60c826da3c2a4b80405a808952218f8"
+"guitar_iil_b2048_r48000_z16.ts" = "02458214e23890d6818504319a5b9903eabfe87a524491f6524f453e7f3dbcf0"
+"humpbacks_pondbrain_b2048_r48000_z20.ts" = "81541b32ff2762ca7f7dd5729aa43a928e2d134c3a76aca335dee2bd7ffc09eb"
+"magnets_b2048_r48000_z8.ts" = "724c6bc4ba380983d534374c016ed0331ddfd689e6168c08f99d44778c9c6f4e"
+"marinemammals_pondbrain_b2048_r48000_z20.ts" = "1710653e87e7ec8ca546a59139aa26b99a745ae3347abd4843bffee77dc50d70"
+"mrp_strengjavera_b2048_r44100_z16.ts" = "28cb170630b6675bc7b0ef94e42bf6c11f2db08c0805d2a91576d140a83063ff"
+"organ_archive_b2048_r48000_z16.ts" = "7fb80ff896c114e1ed436dfa4059e23694c8b0e36f2b16532b637f9b8854f96d"
+"organ_bach_b2048_r48000_z16.ts" = "f7c06309e0388e666993226c06ed1438b56adc23b2a5a3b8f9155ed26990423c"
+"sax_soprano_franziskaschroeder_b2048_r48000_z20.ts" = "216cf07fe8c121671b23771b03652c23fa39a20f7e7072d093cce1aef3fda3ae"
+"voice-multi-b2048-r48000-z11.ts" = "5a1b28220e41a9148147286ea80f7286c8c249862639ba985f776492d4631845"
+"voice_hifitts_b2048_r48000_z16.ts" = "67e888716655c5670d5d9e15d0bc43b5851ddd7a3004512a0c400a2eeb62522a"
+"voice_jvs_b2048_r44100_z16.ts" = "cc89c7672aeb929d8a19e16535a12953495110ac8906a655853eeaf48cd3459a"
+"voice_vctk_b2048_r44100_z22.ts" = "58d628e88c226afecaa0f653c180d1769407d82c8b9b0962cb764dc6749d665f"
+"voice_vocalset_b2048_r48000_z16.ts" = "ba1b5392c4645c8040aa618e43b8269d840b9752536caac37c91c698334fa9a6"
+"water_pondbrain_b2048_r48000_z16.ts" = "90908881f71faff5eb842a367078818cf68c8f39cd733699e08ffc2f765de658"
+
+[license]
+class = "research-only"
+spdx = "CC-BY-NC-4.0"
+url = "https://huggingface.co/Intelligent-Instruments-Lab/rave-models"
+
+[[data]]
+name = "music"
+license = { class = "open", spdx = "CC-BY-3.0", url = "https://freemusicarchive.org/music/Kevin_MacLeod/Jazz_Sampler/Vibe_Ace" }
+url = "https://librosa.org/data/audio"
+[data.files]
+"Kevin_MacLeod_-_Vibe_Ace.hq.ogg" = "73d6443ef90a7c022f164e5aa90e56c2291585930b39b1656d0765abbc1f1779"
+
+[[data]]
+name = "speech"
+license = { class = "open", spdx = "CC-BY-4.0", url = "https://www.openslr.org/12/" }
+url = "https://librosa.org/data/audio"
+[data.files]
+"5703-47212-0000.hq.ogg" = "f09254a0daf4b14b292868d46dc2e3c8e158d19fafff739ad4c3931e2ce7b1b0"
