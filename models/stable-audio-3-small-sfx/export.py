@@ -4,10 +4,10 @@
 # ///
 """Regenerate `artifacts/`: the sound pipeline as one function, its prompt template and its vocabulary.
 
-`text2audio.mlx`: tokens zero-padded to 256, their mask, noise (8, 256, frames) -> sound (samples, 2) at 44.1 kHz,
+`text2sfx.mlx`: tokens zero-padded to 256, their mask, noise (8, 256, frames) -> sound (samples, 2) at 44.1 kHz,
   traced once per sound length
-`text2audio.prompt`: the prompt template, which is the description alone
-`text2audio.vocab.gguf`: the tokenizer's vocabulary, for llama.cpp
+`text2sfx.prompt`: the prompt template, which is the description alone
+`text2sfx.vocab.gguf`: the tokenizer's vocabulary, for llama.cpp
 
 The check compares the sound with the file the project's own script writes for the same seed, within 3%.
 """
@@ -92,11 +92,11 @@ def export() -> None:
         audio = sa3_pipeline.patched_decode(patches)[0, :, : seconds * RATE]
         return mx.clip(audio.T, -1.0, 1.0).astype(mx.float32)
 
-    with tracing(ARTIFACTS / "text2audio.mlx", sound, describer.encoder, model, decoder) as trace:
+    with tracing(ARTIFACTS / "text2sfx.mlx", sound, describer.encoder, model, decoder) as trace:
         for seconds in LENGTHS:
             trace(*inputs(describer, seconds))
-    (ARTIFACTS / "text2audio.prompt").write_text("{prompt}")
-    vocabulary.write_sentencepiece(HERE / "weights" / "tokenizer.model", ARTIFACTS / "text2audio.vocab.gguf")
+    (ARTIFACTS / "text2sfx.prompt").write_text("{prompt}")
+    vocabulary.write_sentencepiece(HERE / "weights" / "tokenizer.model", ARTIFACTS / "text2sfx.vocab.gguf")
 
 
 def check() -> None:
@@ -105,7 +105,7 @@ def check() -> None:
     weights.mkdir(parents=True, exist_ok=True)
     for file in WEIGHTS.glob("*.npz"):
         linked(weights / file.name, file.resolve())
-    function, describer = imported(ARTIFACTS / "text2audio.mlx"), encoder()
+    function, describer = imported(ARTIFACTS / "text2sfx.mlx"), encoder()
     with tempfile.TemporaryDirectory() as scratch:
         for seconds in LENGTHS:
             # The script prompts at the terminal for any option not given.

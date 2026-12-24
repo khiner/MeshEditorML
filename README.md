@@ -52,7 +52,7 @@ MeshEditor looks up each node's files by the node's name and runs them in its ow
 
 | File | Contents |
 |-|-|
-| `NODE.mlx/` | An exported MLX function: `weights.safetensors`, which the app maps, and one `.mlxfn` file per traced set of input shapes, named by those shapes, or by the inputs' ranks if it serves any shape. For `text2image`, `image-edit`, `text2material`, `image2material`, `text2music` and `text2audio` it is the whole pipeline |
+| `NODE.mlx/` | An exported MLX function: `weights.safetensors`, which the app maps, and one `.mlxfn` file per traced set of input shapes, named by those shapes, or by the inputs' ranks if it serves any shape. For `text2image`, `image-edit`, `text2material`, `image2material`, `text2music` and `text2sfx` it is the whole pipeline |
 | `NODE.vocab.gguf`, `NODE.prompt` | The tokenizer vocabulary and the prompt template of such a pipeline |
 | `NODE.vocab` | A tokenizer's vocabulary, one entry per line: CLIP's for `image2mask` and `text2material`, SentencePiece's for `text2musicstream`, and phonemes for `text2speech` |
 | `text2musicstream.charsmap` | SentencePiece's table of character replacements, which the app applies to a prompt before it splits the prompt into tokens |

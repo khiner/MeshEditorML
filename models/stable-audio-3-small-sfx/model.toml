@@ -1,4 +1,4 @@
-nodes = ["text2audio"]
+nodes = ["text2sfx"]
 
 [source]
 repo = "stabilityai/stable-audio-3-optimized"
