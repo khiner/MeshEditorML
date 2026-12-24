@@ -54,7 +54,8 @@ MeshEditor looks up each node's files by the node's name and runs them in its ow
 |-|-|
 | `NODE.mlx/` | An exported MLX function: `weights.safetensors`, which the app maps, and one `.mlxfn` file per traced set of input shapes, named by those shapes, or by the inputs' ranks if it serves any shape. For `text2image`, `image-edit`, `text2material`, `image2material`, `text2music` and `text2audio` it is the whole pipeline |
 | `NODE.vocab.gguf`, `NODE.prompt` | The tokenizer vocabulary and the prompt template of such a pipeline |
-| `NODE.vocab` | The vocabulary of a CLIP text encoder, for `image2mask` and `text2material` |
+| `NODE.vocab` | A tokenizer's vocabulary, one entry per line: CLIP's for `image2mask` and `text2material`, SentencePiece's for `text2musicstream`, and phonemes for `text2speech` |
+| `text2musicstream.charsmap` | SentencePiece's table of character replacements, which the app applies to a prompt before it splits the prompt into tokens |
 | `NODE.mlmodelc` | A compiled model for BNNS Graph |
 | `NODE.gguf`, `NODE.prompt` | A language model, run through llama.cpp's library, and its prompt template |
 | `speech2text.ggml` | The speech recognizer, run through whisper.cpp's library |
